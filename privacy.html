@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy & Terms | OL-BRIGHT INTERNATIONAL COLLEGE</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --navy-blue: #002244; 
+            --metallic-gold: #FFD700; 
+            --white: #ffffff;
+            --light-bg: #f0f4f8;
+            --dark-navy: #00152b;
+            --dark-gold: #b8860b;
+            --portal-gray: #f8f9fa;
+        }
+
+        * { box-sizing: border-box; scroll-behavior: smooth; margin: 0; padding: 0; }
+        body { font-family: 'Poppins', sans-serif; background-color: var(--light-bg); color: var(--navy-blue); line-height: 1.6; overflow-x: hidden; }
+
+        /* --- NAVIGATION --- */
+        .top-bar { background: var(--dark-navy); color: var(--metallic-gold); padding: 8px 5%; text-align: center; font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+        
+        .main-nav { background: var(--navy-blue); padding: 0 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; border-bottom: 6px solid var(--metallic-gold); box-shadow: 0 10px 30px rgba(0,0,0,0.3); height: 100px; }
+        
+        .logo { text-decoration: none; z-index: 1001; }
+        .logo .brand { color: var(--white); font-size: 22px; font-weight: 900; line-height: 1; letter-spacing: 1px; }
+        .logo .sub-brand { color: var(--metallic-gold); font-size: 10px; font-weight: 600; text-transform: uppercase; display: block; margin-top: 4px; }
+
+        .nav-links { display: flex; list-style: none; gap: 25px; transition: 0.4s; }
+        .nav-links a { text-decoration: none; display: flex; flex-direction: column; align-items: center; transition: 0.3s; }
+        .nav-links .main-txt { color: var(--white); font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; }
+        .nav-links .sub-txt { color: var(--metallic-gold); font-size: 8px; font-weight: 400; text-transform: lowercase; opacity: 0.7; }
+        .nav-links a:hover .main-txt, .nav-links a.active .main-txt { color: var(--metallic-gold); }
+
+        .mobile-toggle { display: none; color: white; font-size: 24px; cursor: pointer; z-index: 1001; }
+
+        /* --- CONTENT --- */
+        .container { max-width: 900px; margin: 40px auto; padding: 0 20px; }
+        .policy-card { background: var(--white); padding: 40px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border-top: 8px solid var(--metallic-gold); }
+        
+        h1 { color: var(--navy-blue); font-weight: 900; text-transform: uppercase; margin-bottom: 30px; border-bottom: 2px solid #eee; padding-bottom: 10px; font-size: 1.8rem; line-height: 1.2; }
+        h2 { color: var(--dark-gold); font-size: 1.3rem; margin: 30px 0 15px; text-transform: uppercase; font-weight: 800; border-left: 5px solid var(--metallic-gold); padding-left: 15px; }
+        p { margin-bottom: 15px; color: #444; font-size: 1rem; }
+        
+        .terms-list { list-style: none; margin: 20px 0; }
+        .terms-list li { margin-bottom: 12px; padding-left: 30px; position: relative; color: #444; font-weight: 500; }
+        .terms-list li::before { content: "\f00c"; font-family: "Font Awesome 5 Free"; font-weight: 900; position: absolute; left: 0; color: var(--dark-gold); }
+
+        .contact-box { background: var(--portal-gray); padding: 25px; border-radius: 10px; margin-top: 40px; border: 1px solid #ddd; }
+        .contact-box p { font-weight: 700; margin-bottom: 8px; display: flex; align-items: center; gap: 10px; }
+        .contact-box i { color: var(--navy-blue); width: 20px; }
+
+        /* --- FOOTER --- */
+        footer { background: var(--dark-navy); color: white; padding: 60px 5% 20px; border-top: 8px solid var(--metallic-gold); margin-top: 60px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; max-width: 1200px; margin: 0 auto; }
+        .footer-col h4 { color: var(--metallic-gold); text-transform: uppercase; margin-bottom: 20px; font-size: 16px; }
+        .footer-col p, .footer-col a { color: #bbb; text-decoration: none; display: block; margin-bottom: 10px; font-size: 14px; }
+        .footer-bottom { text-align: center; margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 12px; }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 1024px) {
+            .mobile-toggle { display: block; }
+            .nav-links { 
+                position: fixed; top: 100px; left: -100%; width: 100%; height: calc(100vh - 100px);
+                background: var(--navy-blue); flex-direction: column; padding: 40px 0; gap: 25px; z-index: 1000;
+            }
+            .nav-links.active { left: 0; }
+            .main-nav { height: 80px; }
+            .top-bar { font-size: 9px; letter-spacing: 1px; }
+        }
+
+        @media (max-width: 600px) {
+            .policy-card { padding: 25px; }
+            h1 { font-size: 1.4rem; }
+            h2 { font-size: 1.1rem; }
+            .container { margin: 20px auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">Professionalism • Integrity • Excellence</div>
+
+    <nav class="main-nav">
+        <a href="index.html" class="logo">
+            <span class="brand">OL-BRIGHT</span>
+            <span class="sub-brand">International College</span>
+        </a>
+        
+        <div class="mobile-toggle" id="menu-btn"><i class="fas fa-bars"></i></div>
+
+        <ul class="nav-links" id="nav-menu">
+            <li><a href="index.html"><span class="main-txt">Home</span><span class="sub-txt">welcome</span></a></li>
+            <li><a href="about.html"><span class="main-txt">About</span><span class="sub-txt">our story</span></a></li>
+            <li><a href="programs.html"><span class="main-txt">Programs</span><span class="sub-txt">academics</span></a></li>
+            <li><a href="contact.html"><span class="main-txt">Contact</span><span class="sub-txt">support</span></a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <article class="policy-card">
+            <h1>Privacy Policy & Terms and Conditions</h1>
+            
+            <h2>Privacy Policy</h2>
+            <p>At OL-BRIGHT International College, your privacy and trust are important to us. When you use our website, we may collect basic information like your name, email, and phone number to provide services, respond to inquiries, or support your learning experience.</p>
+            <p>We do not sell or share your personal information with third parties, except when required by law. Our website may use cookies to enhance your experience; you can manage your browser settings if you prefer not to accept them.</p>
+
+            <h2>Terms and Conditions</h2>
+            <p>By using our website, you agree to follow our terms:</p>
+            <ul class="terms-list">
+                <li>Respect all content on the website.</li>
+                <li>Do not copy, misuse, or distribute materials without permission.</li>
+                <li>Use the website responsibly and legally.</li>
+            </ul>
+
+            <div class="contact-box">
+                <p>For questions about privacy or website use, contact us at:</p>
+                <p><i class="fas fa-envelope"></i> olbrightcollege@gmail.com</p>
+                <p><i class="fas fa-phone"></i> +251 915 783 741</p>
+                <p><i class="fas fa-map-marker-alt"></i> Dire Dawa, Ethiopia</p>
+            </div>
+        </article>
+    </div>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Institutional Links</h4>
+                <a href="about.html">Our History</a>
+                <a href="programs.html">Academic Programs</a>
+                <a href="admissions.html">Online Application</a>
+                <a href="privacy.html">Privacy & Terms</a>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Support</h4>
+                <p>📍 Dire Dawa, Ethiopia</p>
+                <p>📞 +251 915 783 741</p>
+                <p>📧 olbrightcollege@gmail.com</p>
+            </div>
+            <div class="footer-col">
+                <h4>Follow Us</h4>
+                <div style="display:flex; gap:15px; margin-top:10px;">
+                    <a href="https://facebook.com/Olbrightcollege" style="color:var(--metallic-gold); font-size: 20px;"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://t.me/Olbrightcollege" style="color:var(--metallic-gold); font-size: 20px;"><i class="fab fa-telegram-plane"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 OL-BRIGHT INTERNATIONAL COLLEGE. All Rights Reserved.</p>
+            <p style="font-size: 11px; color: var(--metallic-gold); margin-top: 5px; text-transform: uppercase;">Powered by Olbright Tech Solution</p>
+        </div>
+    </footer>
+
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const navMenu = document.getElementById('nav-menu');
+        
+        menuBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            const icon = menuBtn.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+
+        // Close menu on link click
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                menuBtn.querySelector('i').classList.replace('fa-times', 'fa-bars');
+            });
+        });
+    </script>
+</body>
+</html>

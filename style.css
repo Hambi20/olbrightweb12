@@ -1,0 +1,154 @@
+/* =====================================================
+   OL-BRIGHT INTERNATIONAL COLLEGE - UNIFIED SYSTEM
+   ===================================================== */
+
+:root {
+    /* Brand Colors */
+    --navy: #002244;
+    --gold: #D4AF37;
+    --light-gold: #FFD700;
+    --white: #FFFFFF;
+    --bg-light: #f4f8fb;
+    --text-main: #1a1a1a;
+    --text-muted: #5A6B7B;
+}
+
+/* 1. RESET & BASE */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background-color: var(--white);
+    color: var(--text-main);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* 2. LAYOUT CONTAINERS */
+.main-wrapper, .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+/* 3. PROGRAM & CONTENT SECTIONS */
+.program-section {
+    margin-bottom: 50px;
+}
+
+.topic-label {
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.program-title, .section-header h1 {
+    color: var(--navy);
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+.gold-divider {
+    width: 60px;
+    height: 4px;
+    background: var(--gold);
+    margin: 15px 0; /* Changed from auto to 0 for left alignment */
+}
+
+/* 4. CARDS & LISTS */
+.luxe-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    list-style: none;
+}
+
+.luxe-list li, .info-card {
+    background: var(--white);
+    padding: 25px;
+    border: 1px solid #eee;
+    border-left: 5px solid var(--gold);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease;
+}
+
+.luxe-list li:hover {
+    transform: translateY(-5px);
+    border-left-color: var(--navy);
+}
+
+/* 5. LUXURY FOOTER */
+.obic-footer-gold {
+    background-color: var(--navy);
+    color: var(--white);
+    padding: 60px 0 30px;
+    border-top: 6px solid var(--gold);
+    margin-top: 80px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1.2fr;
+    gap: 40px;
+}
+
+.footer-grid h3 {
+    color: var(--gold);
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+.footer-text {
+    font-size: 0.95rem;
+    color: #e0e0e0;
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 50px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.85rem;
+    color: #999;
+}
+
+/* 6. RESPONSIVE DESIGN */
+@media (max-width: 992px) {
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .footer-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    
+    .program-title { font-size: 1.6rem; }
+    
+    .luxe-list {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-grid h3::after {
+        content: '';
+        display: block;
+        width: 40px;
+        height: 2px;
+        background: var(--gold);
+        margin: 10px auto;
+    }
+}

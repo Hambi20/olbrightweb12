@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Programs | OL-BRIGHT INTERNATIONAL COLLEGE</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root { 
+            --navy-blue: #002244; 
+            --metallic-gold: #FFD700; 
+            --white: #ffffff;
+            --light-bg: #f4f8fb;
+            --dark-navy: #00152b;
+            --dark-gold: #b8860b;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; background-color: var(--light-bg); color: var(--navy-blue); line-height: 1.6; overflow-x: hidden; }
+
+        /* --- UNIFIED NAVIGATION --- */
+        .top-bar { background: var(--dark-navy); color: var(--metallic-gold); padding: 8px 5%; text-align: center; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+        
+        .main-nav { background: var(--navy-blue); padding: 0 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; border-bottom: 6px solid var(--metallic-gold); box-shadow: 0 10px 30px rgba(0,0,0,0.3); height: 100px; }
+        
+        .logo { text-decoration: none; z-index: 1001; }
+        .logo .brand { color: var(--white); font-size: 22px; font-weight: 900; line-height: 1; letter-spacing: 1px; }
+        .logo .sub-brand { color: var(--metallic-gold); font-size: 10px; font-weight: 600; text-transform: uppercase; display: block; margin-top: 4px; }
+
+        .nav-links { display: flex; list-style: none; justify-content: center; gap: 25px; transition: 0.4s ease; }
+        .nav-links a { text-decoration: none; display: flex; flex-direction: column; align-items: center; transition: 0.3s; }
+        .nav-links .main-txt { color: var(--white); font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; }
+        .nav-links .sub-txt { color: var(--metallic-gold); font-size: 8px; font-weight: 400; text-transform: lowercase; opacity: 0.7; }
+        .nav-links a:hover .main-txt, .nav-links a.active .main-txt { color: var(--metallic-gold); }
+
+        /* Mobile Menu Toggle */
+        .mobile-toggle { display: none; color: white; font-size: 24px; cursor: pointer; z-index: 1001; }
+
+        .nav-action { display: flex; justify-content: flex-end; }
+        .apply-cta { background: var(--metallic-gold); color: var(--navy-blue) !important; padding: 10px 18px; border-radius: 4px; font-weight: 900; font-size: 11px; text-decoration: none; text-transform: uppercase; box-shadow: 3px 3px 0px var(--white); transition: 0.2s; white-space: nowrap; }
+
+        /* --- PORTAL BAR (Mobile Friendly Scroll) --- */
+        .portal-bar { background: var(--white); display: flex; justify-content: center; border-bottom: 1px solid #ddd; overflow-x: auto; white-space: nowrap; -webkit-overflow-scrolling: touch; }
+        .portal-item { padding: 15px 25px; text-align: center; text-decoration: none; color: var(--navy-blue); transition: 0.3s; border-right: 1px solid #eee; flex: 1; min-width: 120px; }
+        .portal-item span { font-weight: 800; text-transform: uppercase; font-size: 10px; letter-spacing: 1px; }
+        .portal-item:hover { background: #f9f9f9; color: var(--metallic-gold); }
+
+        /* --- HERO HEADER --- */
+        .page-header {
+            background: linear-gradient(rgba(0, 34, 68, 0.9), rgba(0, 34, 68, 0.9)), url('images/programs-bg.jpg');
+            background-size: cover; background-position: center;
+            color: var(--white); text-align: center; padding: 60px 20px;
+            border-bottom: 8px solid var(--metallic-gold);
+        }
+        .page-header h1 { font-size: 2.2rem; text-transform: uppercase; letter-spacing: 2px; font-weight: 900; }
+        .gold-line { width: 50px; height: 4px; background: var(--metallic-gold); margin: 15px auto; }
+
+        /* --- PROGRAM CONTENT --- */
+        .container { max-width: 1200px; margin: 40px auto; padding: 0 20px; }
+        .section-intro { text-align: center; max-width: 800px; margin: 0 auto 40px; }
+        .section-intro h2 { font-size: 1.8rem; text-transform: uppercase; font-weight: 800; margin-bottom: 15px; }
+        
+        .programs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+        .program-card { background: var(--white); border-radius: 12px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.05); border-top: 6px solid var(--metallic-gold); transition: 0.3s ease; display: flex; flex-direction: column; }
+        .program-card:hover { transform: translateY(-5px); }
+        
+        .program-image { height: 180px; overflow: hidden; position: relative; }
+        .program-image img { width: 100%; height: 100%; object-fit: cover; }
+        .program-tag { position: absolute; top: 12px; left: 12px; background: var(--navy-blue); color: var(--metallic-gold); padding: 4px 12px; font-size: 10px; font-weight: 800; text-transform: uppercase; border-radius: 3px; }
+        
+        .program-info { padding: 25px; flex-grow: 1; }
+        .program-info h3 { font-size: 1.25rem; color: var(--navy-blue); margin-bottom: 12px; font-weight: 800; text-transform: uppercase; }
+        .modality-badges { margin-bottom: 15px; display: flex; flex-wrap: wrap; gap: 6px; }
+        .badge { font-size: 9px; font-weight: 800; text-transform: uppercase; padding: 3px 10px; border-radius: 20px; border: 1px solid #ddd; display: flex; align-items: center; gap: 5px; }
+        .badge-duration { background: var(--navy-blue); color: var(--metallic-gold); border: none; }
+        
+        .feature-list { list-style: none; margin-bottom: 20px; }
+        .feature-list li { font-size: 0.85rem; margin-bottom: 8px; color: #444; padding-left: 12px; border-left: 3px solid var(--metallic-gold); }
+        
+        .card-footer { padding: 15px 25px; background: #f9fbfd; border-top: 1px solid #eee; }
+        .learn-more { color: var(--navy-blue); text-decoration: none; font-weight: 800; text-transform: uppercase; font-size: 12px; display: flex; align-items: center; justify-content: space-between; transition: 0.2s; }
+
+        /* --- FOOTER --- */
+        footer { background: var(--dark-navy); color: white; padding: 50px 5% 20px; border-top: 8px solid var(--metallic-gold); margin-top: 60px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 30px; max-width: 1300px; margin: 0 auto; }
+        .footer-col h4 { color: var(--metallic-gold); text-transform: uppercase; margin-bottom: 20px; font-size: 15px; position: relative; padding-bottom: 10px; }
+        .footer-col h4::after { content: ''; position: absolute; left: 0; bottom: 0; width: 35px; height: 2px; background: var(--white); }
+        .footer-col p, .footer-col a { font-size: 13px; color: #bbb; margin-bottom: 10px; text-decoration: none; display: block; }
+        .footer-col a:hover { color: var(--metallic-gold); transform: translateX(5px); transition: 0.3s; }
+        .social-links { display: flex; gap: 12px; margin-top: 15px; }
+        .social-links a { background: rgba(255,255,255,0.1); width: 35px; height: 35px; display: flex; align-items: center; justify-content: center; border-radius: 50%; color: var(--metallic-gold); }
+        .map-container { width: 100%; height: 150px; border-radius: 8px; overflow: hidden; margin-top: 10px; }
+        .footer-bottom { text-align: center; margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 12px; }
+
+        /* --- RESPONSIVE BREAKPOINTS --- */
+        @media (max-width: 1100px) {
+            .mobile-toggle { display: block; }
+            .nav-links { 
+                position: fixed; top: 100px; left: -100%; width: 100%; height: calc(100vh - 100px); 
+                background: var(--navy-blue); flex-direction: column; align-items: center; padding-top: 40px; 
+                z-index: 1000; box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            }
+            .nav-links.active { left: 0; }
+            .nav-action { display: none; }
+            .portal-item { flex: none; }
+            .page-header h1 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">Professionalism • Integrity • Excellence</div>
+
+    <nav class="main-nav">
+        <a href="index.html" class="logo">
+            <span class="brand">OL-BRIGHT</span>
+            <span class="sub-brand">International College</span>
+        </a>
+
+        <div class="mobile-toggle" id="menu-toggle">
+            <i class="fas fa-bars"></i>
+        </div>
+
+        <ul class="nav-links" id="nav-menu">
+            <li><a href="index.html"><span class="main-txt">Home</span><span class="sub-txt">welcome</span></a></li>
+            <li><a href="about.html"><span class="main-txt">About</span><span class="sub-txt">our story</span></a></li>
+            <li><a href="programs.html" class="active"><span class="main-txt">Programs</span><span class="sub-txt">academics</span></a></li>
+            <li><a href="admissions.html"><span class="main-txt">Admission</span><span class="sub-txt">apply 2026</span></a></li>
+            <li><a href="library.html"><span class="main-txt">Library</span><span class="sub-txt">e-resources</span></a></li>
+            <li><a href="news.html"><span class="main-txt">News</span><span class="sub-txt">updates</span></a></li>
+            <li><a href="contact.html"><span class="main-txt">Contact</span><span class="sub-txt">support</span></a></li>
+        </ul>
+
+        <div class="nav-action">
+            <a href="https://forms.gle/Cs2eQbg5sAoHKWt36" target="_blank" class="apply-cta">Apply Now</a>
+        </div>
+    </nav>
+
+    <div class="portal-bar">
+        <a href="#degree" class="portal-item"><span>Degree</span></a>
+        <a href="#tvet" class="portal-item"><span>TVET</span></a>
+        <a href="#short" class="portal-item"><span>SHORT Courses</span></a>
+    </div>
+
+    <header class="page-header">
+        <h1>Our Academic Programs</h1>
+        <div class="gold-line"></div>
+        <p style="font-size: 0.9rem; color: var(--metallic-gold); text-transform: uppercase; font-weight: 700;">Empowering Your Future Excellence</p>
+    </header>
+
+    <div class="container">
+        <div class="section-intro">
+            <h2>Find Your Career Path</h2>
+            <p>We offer a diverse range of accredited programs designed to meet international standards and local industry needs.</p>
+        </div>
+
+        <div class="programs-grid">
+            <div class="program-card" id="degree">
+                <div class="program-image">
+                    <img src="images/degree-card.jpg" alt="Degree Programs">
+                    <div class="program-tag">Undergraduate</div>
+                </div>
+                <div class="program-info">
+                    <h3>Bachelor Degree</h3>
+                    <div class="modality-badges">
+                        <span class="badge badge-duration"><i class="fas fa-clock"></i> 4 Years</span>
+                        <span class="badge badge-mode">Regular</span>
+                        <span class="badge badge-mode">Extension</span>
+                    </div>
+                    <p>Comprehensive programs focusing on leadership, theory, and professional practice.</p>
+                    <ul class="feature-list">
+                        <li>Accounting & Finance</li>
+                        <li>Business Management</li>
+                    </ul>
+                </div>
+                <div class="card-footer">
+                    <a href="admissions.html" class="learn-more">Apply for Degree <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="program-card" id="tvet">
+                <div class="program-image">
+                    <img src="images/tvet-card.jpg" alt="TVET Programs">
+                    <div class="program-tag">TVET Level 1-4</div>
+                </div>
+                <div class="program-info">
+                    <h3>Vocational Training</h3>
+                    <div class="modality-badges">
+                        <span class="badge badge-duration"><i class="fas fa-clock"></i> 2 Years</span>
+                        <span class="badge badge-mode">Regular</span>
+                        <span class="badge badge-mode">Extension</span>
+                    </div>
+                    <p>Practical, skill-based education designed to get you directly into the workforce.</p>
+                    <ul class="feature-list">
+                        <li>Marketing & Sales Management</li>
+                        <li>Hardware & Networking (ICT)</li>
+                        <li>Accounting & Finance</li>
+                    </ul>
+                </div>
+                <div class="card-footer">
+                    <a href="admissions.html" class="learn-more">Apply for TVET <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="program-card" id="short">
+                <div class="program-image">
+                    <img src="images/short-card.jpg" alt="Short Courses">
+                    <div class="program-tag">Certificate</div>
+                </div>
+                <div class="program-info">
+                    <h3>Short-Term Courses</h3>
+                    <div class="modality-badges">
+                        <span class="badge badge-duration"><i class="fas fa-clock"></i> 1 - 6 Months</span>
+                        <span class="badge badge-mode">Regular</span>
+                        <span class="badge badge-mode">Weekend</span>
+                    </div>
+                    <p>Intensive professional development courses based on specific requirements.</p>
+                    <ul class="feature-list">
+                        <li>Peachtree Accounting</li>
+                        <li>Basic Computer Skills</li>
+                        <li>Full Stack Web Developer</li>
+                    </ul>
+                </div>
+                <div class="card-footer">
+                    <a href="admissions.html" class="learn-more">View Schedule <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="programs.html">Programs</a>
+                <a href="admissions.html">Admissions</a>
+                <a href="privacy.html">privacy & policy</a>
+            </div>
+
+            <div class="footer-col">
+                <h4>Contact Info</h4>
+                <p>📍 Dire Dawa, Ethiopia</p>
+                <p>📞 +251 915 783 741</p>
+                <p>📧 olbrightcollege@gmail.com</p>
+                <div class="social-links">
+                    <a href="https://facebook.com/Olbrightcollege" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://t.me/Olbrightcollege" target="_blank"><i class="fab fa-telegram-plane"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Find Us On Map</h4>
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3923.6338424108845!2d41.85!3d9.6!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zOcKwMzYnMDAuMCJOIDQxwrA1MScwMC4wIkU!5e0!3m2!1sen!2set!4v1620000000000!5m2!1sen!2set" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 OL-BRIGHT INTERNATIONAL COLLEGE. All Rights Reserved.</p>
+            <div class="credit" style="color: var(--metallic-gold); font-size: 11px; font-weight: 700; margin-top: 5px; letter-spacing: 1px;">POWERED BY OLBRIGHT TECH SOLUTION</div>
+        </div>
+    </footer>
+
+    <script>
+        const menuToggle = document.getElementById('menu-toggle');
+        const navMenu = document.getElementById('nav-menu');
+
+        menuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            const icon = menuToggle.querySelector('i');
+            if (navMenu.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+    </script>
+</body>
+</html>

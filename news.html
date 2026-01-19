@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latest News & Events | OL-BRIGHT INTERNATIONAL COLLEGE</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --navy-blue: #002244; 
+            --metallic-gold: #FFD700; 
+            --white: #ffffff;
+            --light-bg: #f4f8fb;
+            --dark-navy: #00152b;
+            --dark-gold: #b8860b;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
+        body { font-family: 'Poppins', sans-serif; background-color: var(--light-bg); color: var(--navy-blue); line-height: 1.6; overflow-x: hidden; }
+
+        /* --- NAVIGATION --- */
+        .top-bar { background: var(--dark-navy); color: var(--metallic-gold); padding: 8px 5%; text-align: center; font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+        
+        .main-nav { background: var(--navy-blue); padding: 0 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; border-bottom: 6px solid var(--metallic-gold); box-shadow: 0 10px 30px rgba(0,0,0,0.3); height: 100px; }
+        
+        .logo { text-decoration: none; z-index: 1001; }
+        .logo .brand { color: var(--white); font-size: 22px; font-weight: 900; line-height: 1; letter-spacing: 1px; }
+        .logo .sub-brand { color: var(--metallic-gold); font-size: 10px; font-weight: 600; text-transform: uppercase; display: block; margin-top: 4px; }
+
+        .nav-links { display: flex; list-style: none; justify-content: center; gap: 25px; transition: 0.4s; }
+        .nav-links a { text-decoration: none; display: flex; flex-direction: column; align-items: center; transition: 0.3s; }
+        .nav-links .main-txt { color: var(--white); font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; }
+        .nav-links .sub-txt { color: var(--metallic-gold); font-size: 8px; font-weight: 400; text-transform: lowercase; opacity: 0.7; }
+        .nav-links a:hover .main-txt, .nav-links a.active .main-txt { color: var(--metallic-gold); }
+
+        .mobile-toggle { display: none; color: white; font-size: 24px; cursor: pointer; z-index: 1001; }
+
+        .nav-action { display: flex; justify-content: flex-end; }
+        .apply-cta { background: var(--metallic-gold); color: var(--navy-blue) !important; padding: 10px 20px; border-radius: 4px; font-weight: 900; font-size: 11px; text-decoration: none; text-transform: uppercase; box-shadow: 3px 3px 0px var(--white); transition: 0.2s; white-space: nowrap; }
+
+        /* --- PORTAL SUB-BAR --- */
+        .portal-bar { background: var(--white); display: flex; justify-content: center; border-bottom: 1px solid #ddd; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        .portal-item { padding: 15px 25px; text-align: center; text-decoration: none; color: var(--navy-blue); transition: 0.3s; white-space: nowrap; border-right: 1px solid #eee; }
+        .portal-item span { font-weight: 800; text-transform: uppercase; font-size: 10px; letter-spacing: 1px; }
+
+        /* --- NEWS SECTIONS --- */
+        .news-section { max-width: 1200px; margin: 40px auto; padding: 0 20px; }
+        .section-title { border-left: 6px solid var(--metallic-gold); padding-left: 15px; margin-bottom: 30px; }
+        .section-title h2 { font-size: 1.6rem; text-transform: uppercase; color: var(--navy-blue); font-weight: 900; }
+        .section-title p { color: var(--dark-gold); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; font-size: 0.8rem; }
+
+        /* --- SLIDER SYSTEM --- */
+        .slider-container { display: flex; overflow-x: auto; gap: 20px; padding-bottom: 20px; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: var(--metallic-gold) transparent; }
+        .slider-container::-webkit-scrollbar { height: 6px; }
+        .slider-container::-webkit-scrollbar-thumb { background: var(--metallic-gold); border-radius: 10px; }
+
+        .news-card { flex: 0 0 85%; scroll-snap-align: center; background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.06); border: 1px solid #eee; transition: 0.3s; }
+        
+        .news-card .img-area { height: 220px; overflow: hidden; }
+        .news-card .img-area img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .news-card:hover .img-area img { transform: scale(1.05); }
+        
+        .news-content { padding: 20px; border-top: 4px solid var(--metallic-gold); }
+        .news-content h3 { font-size: 1rem; margin-bottom: 8px; color: var(--navy-blue); font-weight: 800; text-transform: uppercase; line-height: 1.3; }
+        .news-content p { font-size: 0.9rem; color: #666; }
+        .date-tag { background: var(--navy-blue); color: var(--metallic-gold); padding: 4px 10px; font-size: 10px; font-weight: 700; border-radius: 3px; display: inline-block; margin-bottom: 8px; }
+
+        /* --- FOOTER --- */
+        footer { background: var(--dark-navy); color: white; padding: 60px 5% 20px; border-top: 8px solid var(--metallic-gold); margin-top: 40px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; max-width: 1300px; margin: 0 auto; }
+        .footer-col h4 { color: var(--metallic-gold); text-transform: uppercase; margin-bottom: 20px; font-size: 15px; position: relative; padding-bottom: 8px; }
+        .footer-col h4::after { content: ''; position: absolute; left: 0; bottom: 0; width: 30px; height: 2px; background: var(--white); }
+        .footer-col a { color: #bbb; text-decoration: none; display: block; margin-bottom: 8px; font-size: 14px; }
+        .social-links { display: flex; gap: 12px; margin-top: 15px; }
+        .social-links a { background: rgba(255,255,255,0.1); width: 35px; height: 35px; display: flex; align-items: center; justify-content: center; border-radius: 50%; color: var(--metallic-gold); }
+        .map-container { width: 100%; height: 160px; border-radius: 8px; overflow: hidden; margin-top: 10px; }
+        .footer-bottom { text-align: center; margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 12px; }
+        .credit { color: var(--metallic-gold); font-weight: 700; margin-top: 5px; }
+
+        /* --- RESPONSIVE --- */
+        @media (min-width: 768px) {
+            .news-card { flex: 0 0 31%; }
+            .section-title h2 { font-size: 2rem; }
+        }
+
+        @media (max-width: 1100px) {
+            .mobile-toggle { display: block; }
+            .nav-links { 
+                position: fixed; top: 100px; left: -100%; width: 100%; height: calc(100vh - 100px);
+                background: var(--navy-blue); flex-direction: column; padding: 40px 0; gap: 25px; z-index: 1000; border-bottom: 5px solid var(--metallic-gold);
+            }
+            .nav-links.active { left: 0; }
+            .nav-action { display: none; }
+            .main-nav { height: 80px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">Professionalism • Integrity • Excellence</div>
+
+    <nav class="main-nav">
+        <a href="index.html" class="logo">
+            <span class="brand">OL-BRIGHT</span>
+            <span class="sub-brand">International College</span>
+        </a>
+
+        <div class="mobile-toggle" id="menu-btn"><i class="fas fa-bars"></i></div>
+
+        <ul class="nav-links" id="nav-menu">
+            <li><a href="index.html"><span class="main-txt">Home</span><span class="sub-txt">welcome</span></a></li>
+            <li><a href="about.html"><span class="main-txt">About</span><span class="sub-txt">our story</span></a></li>
+            <li><a href="programs.html"><span class="main-txt">Programs</span><span class="sub-txt">academics</span></a></li>
+            <li><a href="admissions.html"><span class="main-txt">Admission</span><span class="sub-txt">apply 2026</span></a></li>
+            <li><a href="library.html"><span class="main-txt">Library</span><span class="sub-txt">e-resources</span></a></li>
+            <li><a href="news.html" class="active"><span class="main-txt">News</span><span class="sub-txt">updates</span></a></li>
+            <li><a href="contact.html"><span class="main-txt">Contact</span><span class="sub-txt">support</span></a></li>
+        </ul>
+
+        <div class="nav-action">
+            <a href="https://forms.gle/Cs2eQbg5sAoHKWt36" target="_blank" class="apply-cta">Apply Now</a>
+        </div>
+    </nav>
+
+    <div class="portal-bar">
+        <a href="#community" class="portal-item"><span>Community</span></a>
+        <a href="#graduation" class="portal-item"><span>Graduation</span></a>
+        <a href="#mou" class="portal-item"><span>Partnerships</span></a>
+        <a href="#upcoming" class="portal-item"><span>Upcoming</span></a>
+    </div>
+
+    <section class="news-section" id="community">
+        <div class="section-title">
+            <p>Social Responsibility</p>
+            <h2>Running for Elders</h2>
+        </div>
+        <div class="slider-container">
+            <div class="news-card">
+                <div class="img-area"><img src="images/elders1.jpg" alt="Elders Support"></div>
+                <div class="news-content"><h3>Beyond the Classroom</h3><p>Ol-Bright International College staff ran together to support community values through action.</p></div>
+            </div>
+            <div class="news-card">
+                <div class="img-area"><img src="images/elders2.jpg" alt="Charity Run"></div>
+                <div class="news-content"><h3>Steps of Solidarity</h3><p>Every step taken by our staff reflected care, respect, and responsibility toward the community.</p></div>
+            </div>
+            <div class="news-card">
+                <div class="img-area"><img src="images/elders3.jpg" alt="Elder Care"></div>
+                <div class="news-content"><h3>Running Together</h3><p>Our team runs to show unity, compassion, and social responsibility.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="news-section" id="graduation">
+        <div class="section-title">
+            <p>Academic Success</p>
+            <h2>Graduation Gallery</h2>
+        </div>
+        <div class="slider-container">
+            <div class="news-card"><div class="img-area"><img src="images/graduation1.jpg" alt="Graduation"></div></div>
+            <div class="news-card"><div class="img-area"><img src="images/graduation2.jpg" alt="Graduation"></div></div>
+            <div class="news-card"><div class="img-area"><img src="images/graduation3.jpg" alt="Graduation"></div></div>
+            <div class="news-card"><div class="img-area"><img src="images/graduation4.jpg" alt="Graduation"></div></div>
+        </div>
+    </section>
+
+    <section class="news-section" id="mou">
+        <div class="section-title">
+            <p>Institutional Partnership</p>
+            <h2>MoU with Dire Dawa Police</h2>
+        </div>
+        <div class="slider-container">
+            <div class="news-card">
+                <div class="img-area"><img src="images/mou_7.jpg" alt="MOU 7"></div>
+                <div class="news-content"><h3>Official Signing</h3><p>Strategic collaboration for community training.</p></div>
+            </div>
+            <div class="news-card">
+                <div class="img-area"><img src="images/mou_2.jpg" alt="MOU 2"></div>
+                <div class="news-content"><h3>Training Program</h3><p>Partnership in skills development.</p></div>
+            </div>
+            <div class="news-card">
+                <div class="img-area"><img src="images/mou_3.jpg" alt="MOU 3"></div>
+                <div class="news-content"><h3>Shared Resources</h3><p>Collaborative support systems.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="news-section" id="upcoming">
+        <div class="section-title">
+            <p>Next on the Calendar</p>
+            <h2>Upcoming Announcements</h2>
+        </div>
+        <div class="slider-container">
+            <div class="news-card">
+                <div class="img-area"><img src="images/entrepreneur.jpg" alt="Entrepreneurship Competition"></div>
+                <div class="news-content">
+                    <span class="date-tag">FEBRUARY 2026</span>
+                    <h3>Entrepreneurship Challenge</h3>
+                    <p>Students showcase innovative business models for seed funding.</p>
+                </div>
+            </div>
+            <div class="news-card">
+                <div class="img-area"><img src="images/karamara.jpg" alt="Karamara Hotel MOU"></div>
+                <div class="news-content">
+                    <span class="date-tag">PARTNERSHIP</span>
+                    <h3>Karamara Hotel MoU</h3>
+                    <p>Strategic partnership for premium internship slots and professional training.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="programs.html">Programs</a>
+                <a href="admissions.html">Admissions</a>
+                <a href="library.html">Library</a>
+                <a href="privacy.html">privacy & policy</a>
+                <a href="news.html">News & Updates</a>
+            </div>
+
+            <div class="footer-col">
+                <h4>Contact Info</h4>
+                <p>📍 Dire Dawa, Ethiopia</p>
+                <p>📞 +251 915 783 741</p>
+                <p>📧 olbrightcollege@gmail.com</p>
+                <div class="social-links">
+                    <a href="https://facebook.com/Olbrightcollege" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://t.me/Olbrightcollege" target="_blank"><i class="fab fa-telegram-plane"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Find Us On Map</h4>
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3932.123456!2d41.85!3d9.6!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zOcKwMzYnMDAuMCJOIDQxwrA1MScwMC4wIkU!5e0!3m2!1sen!2set!4v123456789" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 OL-BRIGHT INTERNATIONAL COLLEGE. All Rights Reserved.</p>
+            <div class="credit">POWERED BY OLBRIGHT TECH SOLUTION</div>
+        </div>
+    </footer>
+
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const navMenu = document.getElementById('nav-menu');
+        
+        menuBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            const icon = menuBtn.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+
+        // Close menu on link click
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                menuBtn.querySelector('i').classList.replace('fa-times', 'fa-bars');
+            });
+        });
+    </script>
+</body>
+</html>

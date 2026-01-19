@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library | OL-BRIGHT INTERNATIONAL COLLEGE</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* UNIFIED BRAND COLORS */
+        :root { 
+            --blue: #002244; 
+            --gold: #FFD700; 
+            --white: #ffffff;
+            --light: #f4f8fb;
+            --dark-navy: #00152b;
+            --dark-gold: #b8860b;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; background-color: var(--light); color: var(--blue); line-height: 1.6; overflow-x: hidden; }
+
+        /* --- NAVIGATION --- */
+        .top-bar { background: var(--dark-navy); color: var(--gold); padding: 8px 5%; text-align: center; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+        
+        .main-nav { background: var(--blue); padding: 0 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; border-bottom: 6px solid var(--gold); box-shadow: 0 10px 30px rgba(0,0,0,0.3); height: 100px; }
+        
+        .logo { text-decoration: none; flex: 1; z-index: 1001; }
+        .logo .brand { color: var(--white); font-size: 22px; font-weight: 900; line-height: 1; letter-spacing: 1px; }
+        .logo .sub-brand { color: var(--gold); font-size: 10px; font-weight: 600; text-transform: uppercase; display: block; margin-top: 4px; }
+
+        .nav-container { flex: 4; }
+        .nav-links { display: flex; list-style: none; justify-content: center; gap: 25px; transition: 0.3s ease; }
+        .nav-links a { text-decoration: none; display: flex; flex-direction: column; align-items: center; transition: 0.3s; }
+        .nav-links .main-txt { color: var(--white); font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; }
+        .nav-links .sub-txt { color: var(--gold); font-size: 8px; font-weight: 400; text-transform: lowercase; opacity: 0.7; }
+        .nav-links a:hover .main-txt, .nav-links a.active .main-txt { color: var(--gold); }
+
+        /* Mobile Menu Toggle */
+        .mobile-toggle { display: none; color: var(--white); font-size: 24px; cursor: pointer; z-index: 1001; }
+
+        .nav-action { flex: 1; display: flex; justify-content: flex-end; }
+        .apply-cta { background: var(--gold); color: var(--blue) !important; padding: 10px 18px; border-radius: 4px; font-weight: 900; font-size: 11px; text-decoration: none; text-transform: uppercase; box-shadow: 3px 3px 0px var(--white); transition: 0.2s; white-space: nowrap; }
+
+        /* --- LIBRARY SPECIFIC STYLES --- */
+        .page-header {
+            background: linear-gradient(rgba(0, 34, 68, 0.85), rgba(0, 34, 68, 0.85)), url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1350&q=80');
+            background-size: cover; background-position: center; color: var(--white); text-align: center; padding: 60px 20px; border-bottom: 8px solid var(--gold);
+        }
+        .page-header h1 { font-size: 2.2rem; text-transform: uppercase; letter-spacing: 2px; font-weight: 900; }
+        .gold-line { width: 60px; height: 5px; background: var(--gold); margin: 20px auto; border-radius: 10px; }
+
+        .container { max-width: 1100px; margin: 40px auto; padding: 0 20px; }
+        .search-container { background: var(--blue); padding: 30px; border-radius: 15px; margin-bottom: 40px; text-align: center; color: white; border: 2px solid var(--gold); }
+        .search-container h3 { color: var(--gold); margin-bottom: 10px; text-transform: uppercase; font-size: 1.2rem; }
+
+        .content-card { background: var(--white); padding: 30px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); margin-bottom: 30px; border-top: 5px solid var(--gold); }
+        .content-card h2 { color: var(--blue); margin-bottom: 20px; text-transform: uppercase; font-size: 1.5rem; border-left: 5px solid var(--gold); padding-left: 15px; }
+        
+        .resource-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .resource-list { list-style: none; }
+        .resource-list li { margin-bottom: 15px; display: flex; align-items: flex-start; gap: 15px; font-size: 0.95rem; }
+        .resource-list i { color: var(--dark-gold); font-size: 1.1rem; margin-top: 4px; }
+
+        /* --- FOOTER --- */
+        footer { background: var(--dark-navy); color: white; padding: 50px 5% 20px; border-top: 8px solid var(--gold); margin-top: 60px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 30px; max-width: 1300px; margin: 0 auto; }
+        .footer-col h4 { color: var(--gold); text-transform: uppercase; margin-bottom: 20px; font-size: 15px; position: relative; padding-bottom: 10px; }
+        .footer-col h4::after { content: ''; position: absolute; left: 0; bottom: 0; width: 35px; height: 2px; background: var(--white); }
+        .footer-col a { color: #bbb; text-decoration: none; display: block; margin-bottom: 8px; font-size: 14px; transition: 0.3s; }
+        .social-links { display: flex; gap: 12px; margin-top: 20px; }
+        .social-links a { background: rgba(255,255,255,0.1); width: 35px; height: 35px; display: flex; align-items: center; justify-content: center; border-radius: 50%; color: var(--gold); }
+        .map-container { width: 100%; height: 160px; border-radius: 8px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1); margin-top: 10px; }
+        .footer-bottom { text-align: center; margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 13px; }
+        .credit { font-size: 11px; color: var(--gold); margin-top: 8px; letter-spacing: 1px; font-weight: 700; }
+
+        /* --- RESPONSIVE QUERIES --- */
+        @media (max-width: 1100px) {
+            .mobile-toggle { display: block; }
+            .nav-links { 
+                position: fixed; top: 100px; left: -100%; width: 100%; height: calc(100vh - 100px); 
+                background: var(--blue); flex-direction: column; align-items: center; padding-top: 50px; 
+                z-index: 1000; box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            }
+            .nav-links.active { left: 0; }
+            .nav-action { display: none; }
+            .page-header h1 { font-size: 1.8rem; }
+        }
+
+        @media (max-width: 480px) {
+            .main-nav { height: 80px; }
+            .logo .brand { font-size: 18px; }
+            .top-bar { font-size: 9px; letter-spacing: 1px; }
+            .content-card { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">Professionalism • Integrity • Excellence</div>
+
+    <nav class="main-nav">
+        <a href="index.html" class="logo">
+            <span class="brand">OL-BRIGHT</span>
+            <span class="sub-brand">International College</span>
+        </a>
+
+        <div class="mobile-toggle" id="menu-toggle">
+            <i class="fas fa-bars"></i>
+        </div>
+
+        <div class="nav-container">
+            <ul class="nav-links" id="nav-menu">
+                <li><a href="index.html"><span class="main-txt">Home</span><span class="sub-txt">welcome</span></a></li>
+                <li><a href="about.html"><span class="main-txt">About</span><span class="sub-txt">our story</span></a></li>
+                <li><a href="programs.html"><span class="main-txt">Programs</span><span class="sub-txt">academics</span></a></li>
+                <li><a href="admissions.html"><span class="main-txt">Admission</span><span class="sub-txt">apply 2026</span></a></li>
+                <li><a href="library.html" class="active"><span class="main-txt">Library</span><span class="sub-txt">e-resources</span></a></li>
+                <li><a href="news.html"><span class="main-txt">News</span><span class="sub-txt">updates</span></a></li>
+                <li><a href="contact.html"><span class="main-txt">Contact</span><span class="sub-txt">support</span></a></li>
+            </ul>
+        </div>
+        
+        <div class="nav-action">
+            <a href="https://forms.gle/Cs2eQbg5sAoHKWt36" target="_blank" class="apply-cta">Apply Now</a>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <h1>Digital & Campus Library</h1>
+        <div class="gold-line"></div>
+        <p style="font-size: 1rem; color: var(--gold); font-weight: 600;">Empowering Students Through Knowledge</p>
+    </header>
+
+    <div class="container">
+        <div class="search-container">
+            <h3>Access Digital Resources</h3>
+            <p>Our online portal provides 24/7 access to academic journals and e-books.</p>
+            <a href="#" style="color: var(--gold); text-decoration: underline; font-weight: bold; margin-top: 10px; display: inline-block;">Login to E-Portal</a>
+        </div>
+
+        <section class="content-card">
+            <h2>About Our Library</h2>
+            <p>The OL-BRIGHT International College Library is a hub of academic resources designed to support the learning, teaching, and research needs of our students and faculty. We offer a comprehensive collection of physical books, digital journals, and modern study spaces.</p>
+        </section>
+
+        <div class="resource-grid">
+            <div class="content-card">
+                <h2>Physical Collection</h2>
+                <ul class="resource-list">
+                    <li><i class="fas fa-book"></i> Extensive collection of textbooks for Degree & TVET programs.</li>
+                    <li><i class="fas fa-journal-whills"></i> Industry-specific magazines and technical journals.</li>
+                    <li><i class="fas fa-file-alt"></i> Reference materials including encyclopedias and manuals.</li>
+                </ul>
+            </div>
+
+            <div class="content-card">
+                <h2>Digital Resources</h2>
+                <ul class="resource-list">
+                    <li><i class="fas fa-laptop"></i> Access to global digital libraries and e-book repositories.</li>
+                    <li><i class="fas fa-wifi"></i> High-speed internet access for academic research.</li>
+                    <li><i class="fas fa-database"></i> Local servers containing course-specific lecture notes.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="programs.html">Programs</a>
+                <a href="admissions.html">Admissions</a>
+                <a href="library.html">Library</a>
+                <a href="privacy.html">privacy & policy</a>
+                <a href="news.html">News & Updates</a>
+            </div>
+
+            <div class="footer-col">
+                <h4>Contact Info</h4>
+                <p>📍 Dire Dawa, Ethiopia</p>
+                <p>📞 +251 915 783 741</p>
+                <p>📧 olbrightcollege@gmail.com</p>
+                <div class="social-links">
+                    <a href="https://facebook.com/Olbrightcollege" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://t.me/Olbrightcollege" target="_blank"><i class="fab fa-telegram-plane"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Find Us On Map</h4>
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3934.33234907044!2d41.854!3d9.6!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zOcKwMzYnMDAuMCJOIDQxwrA1MScxNC40IkU!5e0!3m2!1sen!2set!4v1640000000000!5m2!1sen!2set" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 OL-BRIGHT INTERNATIONAL COLLEGE. All Rights Reserved.</p>
+            <div class="credit">POWERED BY OLBRIGHT TECH SOLUTION</div>
+        </div>
+    </footer>
+
+    <script>
+        const menuToggle = document.getElementById('menu-toggle');
+        const navMenu = document.getElementById('nav-menu');
+
+        menuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            const icon = menuToggle.querySelector('i');
+            if (navMenu.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+    </script>
+</body>
+</html>
