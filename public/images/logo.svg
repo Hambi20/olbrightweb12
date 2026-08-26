@@ -1,0 +1,46 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400' width='400' height='400'>
+  <defs>
+    <linearGradient id='navyGrad' x1='0%' y1='0%' x2='100%' y2='100%'>
+      <stop offset='0%' stop-color='#002244'/>
+      <stop offset='100%' stop-color='#001122'/>
+    </linearGradient>
+    <linearGradient id='goldGrad' x1='0%' y1='0%' x2='100%' y2='100%'>
+      <stop offset='0%' stop-color='#E6C254'/>
+      <stop offset='50%' stop-color='#C59B27'/>
+      <stop offset='100%' stop-color='#9A7618'/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Circle -->
+  <circle cx='200' cy='200' r='190' fill='url(#navyGrad)' stroke='url(#goldGrad)' stroke-width='12'/>
+  <circle cx='200' cy='200' r='172' fill='none' stroke='url(#goldGrad)' stroke-width='2' stroke-dasharray='6,4'/>
+
+  <!-- Inner Crest Shield -->
+  <path d='M200,65 L290,110 V220 C290,285 200,335 200,335 C200,335 110,285 110,220 V110 Z' fill='#001A35' stroke='url(#goldGrad)' stroke-width='6'/>
+
+  <!-- Open Book -->
+  <path d='M200,205 C180,190 145,190 130,200 V255 C145,245 180,245 200,260 C220,245 255,245 270,255 V200 C255,190 220,190 200,205 Z' fill='none' stroke='url(#goldGrad)' stroke-width='5' stroke-linejoin='round'/>
+  <line x1='200' y1='205' x2='200' y2='260' stroke='url(#goldGrad)' stroke-width='4'/>
+
+  <!-- Star / Torch of Excellence -->
+  <path d='M200,105 L206,128 L230,128 L211,142 L218,165 L200,150 L182,165 L189,142 L170,128 L194,128 Z' fill='url(#goldGrad)'/>
+
+  <!-- Rays -->
+  <circle cx='200' cy='135' r='35' fill='none' stroke='#C59B27' stroke-width='1.5' stroke-dasharray='2,6' opacity='0.6'/>
+
+  <!-- Header Text -->
+  <path id='textArcTop' d='M 55,200 A 145,145 0 0,1 345,200' fill='none'/>
+  <text font-family='Georgia, serif' font-size='20' font-weight='bold' fill='#FFFFFF' letter-spacing='3'>
+    <textPath href='#textArcTop' startOffset='50%' text-anchor='middle'>
+      OL-BRIGHT INTERNATIONAL
+    </textPath>
+  </text>
+
+  <!-- Bottom Text -->
+  <path id='textArcBottom' d='M 345,200 A 145,145 0 0,1 55,200' fill='none'/>
+  <text font-family='Georgia, serif' font-size='22' font-weight='bold' fill='#E6C254' letter-spacing='4'>
+    <textPath href='#textArcBottom' startOffset='50%' text-anchor='middle'>
+      • COLLEGE •
+    </textPath>
+  </text>
+</svg>

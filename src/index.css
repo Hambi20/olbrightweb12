@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+:root {
+  --brand-primary: #002244;
+  --brand-primary-dark: #001226;
+  --brand-primary-light: #003366;
+  --brand-gold: #C59B27;
+  --brand-gold-dark: #9A771C;
+  --brand-gold-light: #F4E4A9;
+  --brand-white: #FFFFFF;
+  --brand-text: #1E293B;
+  --brand-muted: #64748B;
+  --brand-background: #F8FAFC;
+  --brand-border: #E2E8F0;
+}
+
+.bg-navy {
+  background-color: var(--brand-primary);
+}
+
+.bg-navy-dark {
+  background-color: var(--brand-primary-dark);
+}
+
+.bg-navy-light {
+  background-color: var(--brand-primary-light);
+}
+
+.text-navy {
+  color: var(--brand-primary);
+}
+
+.border-navy {
+  border-color: var(--brand-primary);
+}
+
+.bg-orange {
+  background-color: var(--brand-gold);
+}
+
+.text-orange {
+  color: var(--brand-gold);
+}
+
+.border-orange {
+  border-color: var(--brand-gold);
+}
+
+/* Custom scrollbar for mobile bot chat and tables */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 34, 68, 0.2);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(197, 155, 39, 0.5);
+}
+
+/* Announcement Ticker Marquee Animation */
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none !important;
+  }
+}
+
+.mask-linear-edges {
+  mask-image: linear-gradient(to right, transparent 0px, black 16px, black calc(100% - 16px), transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0px, black 16px, black calc(100% - 16px), transparent 100%);
+}
+
+
+

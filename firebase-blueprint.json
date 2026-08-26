@@ -1,0 +1,107 @@
+{
+  "entities": {
+    "campuses": {
+      "title": "Campuses",
+      "description": "College campus locations",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "object" },
+        "address": { "type": "object" },
+        "phone": { "type": "string" },
+        "mapLink": { "type": "string" }
+      },
+      "required": ["id", "name"]
+    },
+    "programs": {
+      "title": "Programs",
+      "description": "Academic programs offered by campus",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "code": { "type": "string" },
+        "title": { "type": "object" },
+        "level": { "type": "string" },
+        "duration": { "type": "string" },
+        "campusIds": { "type": "array", "items": { "type": "string" } },
+        "pricing": { "type": "object" }
+      },
+      "required": ["id", "code", "title"]
+    },
+    "registrations": {
+      "title": "Registrations",
+      "description": "Student admission registrations",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "registrationNumber": { "type": "string" },
+        "fullName": { "type": "string" },
+        "phoneNumber": { "type": "string" },
+        "email": { "type": "string" },
+        "campusId": { "type": "string" },
+        "programId": { "type": "string" },
+        "paymentStatus": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "registrationNumber", "fullName", "phoneNumber", "campusId", "programId"]
+    },
+    "adminUsers": {
+      "title": "Admin Users",
+      "description": "Administrators and staff accounts",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "username": { "type": "string" },
+        "fullName": { "type": "string" },
+        "role": { "type": "string" },
+        "campusId": { "type": "string" },
+        "email": { "type": "string" },
+        "telegramUserId": { "type": "string" },
+        "passwordHash": { "type": "string" }
+      },
+      "required": ["id", "username", "role"]
+    },
+    "auditLogs": {
+      "title": "Audit Logs",
+      "description": "Administrative actions audit trailing",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "adminId": { "type": "string" },
+        "adminName": { "type": "string" },
+        "action": { "type": "string" },
+        "target": { "type": "string" },
+        "details": { "type": "string" },
+        "timestamp": { "type": "string" }
+      },
+      "required": ["id", "adminId", "action", "timestamp"]
+    },
+    "paymentRecords": {
+      "title": "Payment Records",
+      "description": "Payment transactions for registrations",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "registrationId": { "type": "string" },
+        "amount": { "type": "number" },
+        "transactionReference": { "type": "string" },
+        "status": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "registrationId", "amount", "status"]
+    },
+    "chatSessions": {
+      "title": "Chat Sessions",
+      "description": "Telegram bot conversation sessions",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "telegramUserId": { "type": "string" },
+        "state": { "type": "string" },
+        "data": { "type": "object" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "telegramUserId"]
+    }
+  }
+}

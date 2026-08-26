@@ -1,0 +1,6 @@
+{
+  "name": "OL-BRIGHT International College",
+  "description": "Multilingual student registration system, Telegram Bot simulator, and administrative portal for OL-BRIGHT International College.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
